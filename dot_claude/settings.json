@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit",
+      "Bash(task-master *)",
+      "Bash(git commit:*)",
+      "Bash(git add:*)",
+      "Bash(npm run *)",
+      "mcp__task_master_ai__*"
+    ],
+    "deny": []
+  },
+  "model": "opus",
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "statusLine": {
+    "type": "command",
+    "command": "input=$(cat); current_dir=$(echo \"$input\" | jq -r '.workspace.current_dir'); model=$(echo \"$input\" | jq -r '.model.display_name'); git_branch=$(git branch --show-current 2>/dev/null || echo \"no-git\"); printf \"%s [%s] (%s)\" \"$current_dir\" \"$git_branch\" \"$model\""
+  }
+}
